@@ -111,11 +111,6 @@ const toVietnamDateTimeFromSeconds = (timestampSeconds) => {
 
 const contractArtifactPath = path.join(
   __dirname,
-  '..',
-  'contracts',
-  'artifacts',
-  'contracts',
-  'DecentralizedVoting.sol',
   'DecentralizedVoting.json'
 );
 let contractAbi = null;
