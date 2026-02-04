@@ -1,0 +1,39 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-4765ccdc25a10cfaa20ea1d0ba76d37166440885",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "userSourceNameMap": {
+    "contracts/DecentralizedVoting.sol": "project/contracts/DecentralizedVoting.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/DecentralizedVoting.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.28;\n\ncontract DecentralizedVoting {\n    struct VotingTopic {\n        uint256 id;\n        string title;\n        string description;\n        address creator;\n        uint256 createdAt;\n        string[] options;\n        bool active;\n        uint256 totalVotes;\n    }\n\n    struct Vote {\n        address voter;\n        uint256 topicId;\n        uint256 optionIndex;\n        uint256 timestamp;\n    }\n\n    VotingTopic[] public topics;\n    mapping(uint256 => Vote[]) public topicVotes;\n    mapping(uint256 => mapping(address => bool)) public hasVoted;\n    mapping(address => uint256[]) public userVotedTopics;\n\n    event TopicCreated(uint256 indexed topicId, address indexed creator, string title, uint256 timestamp);\n    event VoteCasted(uint256 indexed topicId, address indexed voter, uint256 optionIndex, uint256 timestamp);\n    event TopicClosed(uint256 indexed topicId, uint256 timestamp);\n\n    function createTopic(string memory _title, string memory _description, string[] memory _options) public returns (uint256) {\n        require(_options.length >= 2, \"At least 2 options required\");\n        require(bytes(_title).length > 0, \"Title cannot be empty\");\n\n        uint256 topicId = topics.length;\n        VotingTopic memory newTopic = VotingTopic({\n            id: topicId,\n            title: _title,\n            description: _description,\n            creator: msg.sender,\n            createdAt: block.timestamp,\n            options: _options,\n            active: true,\n            totalVotes: 0\n        });\n\n        topics.push(newTopic);\n        emit TopicCreated(topicId, msg.sender, _title, block.timestamp);\n        return topicId;\n    }\n\n    function vote(uint256 _topicId, uint256 _optionIndex) public {\n        require(_topicId < topics.length, \"Topic does not exist\");\n        require(topics[_topicId].active, \"Topic is not active\");\n        require(!hasVoted[_topicId][msg.sender], \"User has already voted\");\n        require(_optionIndex < topics[_topicId].options.length, \"Invalid option index\");\n\n        hasVoted[_topicId][msg.sender] = true;\n        userVotedTopics[msg.sender].push(_topicId);\n        topics[_topicId].totalVotes++;\n\n        Vote memory newVote = Vote({\n            voter: msg.sender,\n            topicId: _topicId,\n            optionIndex: _optionIndex,\n            timestamp: block.timestamp\n        });\n\n        topicVotes[_topicId].push(newVote);\n        emit VoteCasted(_topicId, msg.sender, _optionIndex, block.timestamp);\n    }\n\n    function closeTopic(uint256 _topicId) public {\n        require(_topicId < topics.length, \"Topic does not exist\");\n        require(topics[_topicId].creator == msg.sender, \"Only creator can close topic\");\n        require(topics[_topicId].active, \"Topic is already closed\");\n\n        topics[_topicId].active = false;\n        emit TopicClosed(_topicId, block.timestamp);\n    }\n\n    function getTopic(uint256 _topicId) public view returns (VotingTopic memory) {\n        require(_topicId < topics.length, \"Topic does not exist\");\n        return topics[_topicId];\n    }\n\n    function getTopicOptions(uint256 _topicId) public view returns (string[] memory) {\n        require(_topicId < topics.length, \"Topic does not exist\");\n        return topics[_topicId].options;\n    }\n\n    function getTopicVotes(uint256 _topicId) public view returns (Vote[] memory) {\n        require(_topicId < topics.length, \"Topic does not exist\");\n        return topicVotes[_topicId];\n    }\n\n    function getVoteCounts(uint256 _topicId) public view returns (uint256[] memory) {\n        require(_topicId < topics.length, \"Topic does not exist\");\n        uint256[] memory counts = new uint256[](topics[_topicId].options.length);\n        for (uint256 i = 0; i < topicVotes[_topicId].length; i++) {\n            counts[topicVotes[_topicId][i].optionIndex]++;\n        }\n        return counts;\n    }\n\n    function hasUserVoted(uint256 _topicId, address _voter) public view returns (bool) {\n        return hasVoted[_topicId][_voter];\n    }\n\n    function getUserVotedTopics(address _voter) public view returns (uint256[] memory) {\n        return userVotedTopics[_voter];\n    }\n\n    function getTotalTopics() public view returns (uint256) {\n        return topics.length;\n    }\n\n    function getTotalVotes() public view returns (uint256) {\n        uint256 total = 0;\n        for (uint256 i = 0; i < topics.length; i++) {\n            total += topics[i].totalVotes;\n        }\n        return total;\n    }\n}"
+      }
+    }
+  }
+}

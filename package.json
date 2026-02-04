@@ -1,0 +1,26 @@
+{
+  "name": "blockchain-voting-system",
+  "version": "1.0.0",
+  "description": "Decentralized voting system using blockchain technology",
+  "scripts": {
+    "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "start-backend": "cd backend && npm start",
+    "start-frontend": "cd frontend && npm start",
+    "dev-backend": "cd backend && npm run dev",
+    "build-frontend": "cd frontend && npm run build"
+  },
+  "keywords": [
+    "blockchain",
+    "voting",
+    "ethereum",
+    "metamask",
+    "dapp",
+    "smart-contract"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.0",
+    "hardhat": "^2.28.0"
+  }
+}

@@ -1,0 +1,114 @@
+.wallet-connect-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 120px);
+  padding: 28px 16px;
+}
+
+.wallet-connect-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  padding: 42px;
+  max-width: 540px;
+  width: 100%;
+  text-align: center;
+  backdrop-filter: blur(14px);
+}
+
+.icon {
+  font-size: 64px;
+  margin-bottom: 18px;
+  display: inline-flex;
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(245, 158, 11, 0.18));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px rgba(56, 189, 248, 0.28);
+}
+
+.wallet-connect-card h2 {
+  font-size: 26px;
+  margin-bottom: 12px;
+  color: #f3f4f6;
+  letter-spacing: 0.01em;
+}
+
+.description {
+  color: rgba(226, 232, 240, 0.85);
+  font-size: 16px;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.features {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 26px;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.features h3 {
+  margin-top: 0;
+  color: #38bdf8;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
+
+.features ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+
+.features li {
+  padding: 8px 0;
+  color: rgba(226, 232, 240, 0.85);
+  font-size: 14px;
+}
+
+.button-large {
+  width: 100%;
+  padding: 15px;
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.spinner-small {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  border-top: 3px solid #fff;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.info-box {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.75));
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  padding: 16px 18px;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 14px;
+  color: #c7d2fe;
+  line-height: 1.5;
+}
+
+.info-box a {
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.info-box a:hover {
+  text-decoration: underline;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

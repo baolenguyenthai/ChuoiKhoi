@@ -1,0 +1,214 @@
+.voting-history-container {
+  padding: 18px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.history-header h2 {
+  margin: 0;
+  color: #e5e7eb;
+  letter-spacing: 0.01em;
+}
+
+.history-count {
+  background: linear-gradient(135deg, #2563eb, #22d3ee);
+  color: #e5e7eb;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.28);
+}
+
+.history-table-container {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.history-table thead {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.history-table th {
+  padding: 14px;
+  text-align: left;
+  font-weight: 700;
+  color: #e5e7eb;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+
+.history-table td {
+  padding: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: rgba(226, 232, 240, 0.85);
+}
+
+.history-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.topic-cell {
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.topic-link {
+  color: #38bdf8;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.topic-link:hover {
+  color: #0ea5e9;
+}
+
+.topic-cell .unknown {
+  color: rgba(226, 232, 240, 0.6);
+  font-family: 'Space Grotesk', monospace;
+}
+
+.option-cell {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  color: #e0f2fe;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.time-cell {
+  font-size: 13px;
+  color: rgba(226, 232, 240, 0.72);
+}
+
+.hash-cell {
+  font-size: 12px;
+}
+
+.transaction-hash {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-family: 'Space Grotesk', monospace;
+  color: #38bdf8;
+  word-break: break-all;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.status-cell {
+  text-align: center;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-badge.confirmed {
+  background: rgba(16, 185, 129, 0.18);
+  color: #bbf7d0;
+  border-color: rgba(16, 185, 129, 0.42);
+}
+
+.status-badge.pending {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fef3c7;
+  border-color: rgba(245, 158, 11, 0.36);
+}
+
+.status-badge.failed {
+  background: rgba(248, 113, 113, 0.2);
+  color: #fecdd3;
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+.no-history {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  padding: 50px 18px;
+  text-align: center;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  color: rgba(226, 232, 240, 0.88);
+}
+
+.no-history p {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.error-message {
+  background: rgba(248, 113, 113, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fecdd3;
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.info-box {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.82));
+  border-left: 4px solid rgba(56, 189, 248, 0.5);
+  padding: 15px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #e5e7eb;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.info-box p {
+  margin: 10px 0 0 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .history-table {
+    font-size: 12px;
+  }
+
+  .history-table th,
+  .history-table td {
+    padding: 10px;
+  }
+
+  .history-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .history-count {
+    width: 100%;
+    text-align: center;
+  }
+
+  .history-table-container {
+    overflow-x: auto;
+  }
+}
