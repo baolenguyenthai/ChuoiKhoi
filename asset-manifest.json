@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/ChuoiKhoi/static/css/main.b760df03.css",
+    "main.js": "/ChuoiKhoi/static/js/main.00036f4a.js",
+    "index.html": "/ChuoiKhoi/index.html",
+    "main.b760df03.css.map": "/ChuoiKhoi/static/css/main.b760df03.css.map",
+    "main.00036f4a.js.map": "/ChuoiKhoi/static/js/main.00036f4a.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.b760df03.css",
+    "static/js/main.00036f4a.js"
+  ]
+}
